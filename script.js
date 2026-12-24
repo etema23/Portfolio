@@ -1,951 +1,550 @@
-// Mobile Menu Toggle
+document.documentElement.classList.add('js');
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== Mobile navigation ===== */
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
+function closeMenu() {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+    hamburger.setAttribute('aria-expanded', 'false');
+}
+
 hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    hamburger.classList.toggle('active');
+    const open = navMenu.classList.toggle('active');
+    hamburger.classList.toggle('active', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+});
+document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', closeMenu));
+
+/* ===== Smooth scrolling for every # link (nav, buttons, chat bubbles) ===== */
+document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    if (link.getAttribute('href') === '#') { e.preventDefault(); return; }   // project links with no URL yet
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const navH = document.querySelector('.navbar').offsetHeight;
+    const top = link.getAttribute('href') === '#home' ? 0 : target.getBoundingClientRect().top + window.scrollY - navH;
+    window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    history.replaceState(null, '', link.getAttribute('href'));
 });
 
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        hamburger.classList.remove('active');
-    });
-});
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            const navHeight = document.querySelector('.navbar').offsetHeight;
-            const targetPosition = target.offsetTop - navHeight;
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// Navbar background on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.boxShadow = '0 2px 20px rgba(107, 142, 110, 0.15)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.boxShadow = '0 2px 20px rgba(107, 142, 110, 0.1)';
-    }
-});
-
-// Timeline scroll animation - items fade/slide in as you scroll
-const leadershipTimelineItems = document.querySelectorAll('.timeline-item');
-const timelineObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            timelineObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
-
-leadershipTimelineItems.forEach(item => {
-    timelineObserver.observe(item);
-});
-
-// Animate skill bars on scroll
-const observerOptions = {
-    threshold: 0.5,
-    rootMargin: '0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const progressBars = entry.target.querySelectorAll('.skill-progress');
-            progressBars.forEach(bar => {
-                const width = bar.style.width;
-                bar.style.width = '0';
-                setTimeout(() => {
-                    bar.style.width = width;
-                }, 100);
-            });
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-const skillsSection = document.querySelector('.skills-section');
-if (skillsSection) {
-    observer.observe(skillsSection);
-}
-
-// Fade in animation for elements on scroll
-const fadeElements = document.querySelectorAll('.service-card, .project-card, .leadership-card');
-
-const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-            setTimeout(() => {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }, index * 100);
-            fadeObserver.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-});
-
-fadeElements.forEach(element => {
-    element.style.opacity = '0';
-    element.style.transform = 'translateY(20px)';
-    element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    fadeObserver.observe(element);
-});
-
-// Add active state to navigation links based on scroll position
+/* ===== Navbar border + active link on scroll ===== */
+const navbar = document.querySelector('.navbar');
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-menu a');
+const navLinks = document.querySelectorAll('.nav-link');
 
-window.addEventListener('scroll', () => {
+function onScroll() {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+    const y = window.scrollY + window.innerHeight * 0.35;
     let current = '';
-    const scrollY = window.pageYOffset;
-    const navHeight = document.querySelector('.navbar').offsetHeight;
+    sections.forEach(s => { if (y >= s.offsetTop) current = s.id; });
+    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - navHeight - 100;
-        const sectionHeight = section.offsetHeight;
-        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
-
-// Parallax effect for intro section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const introSection = document.querySelector('.intro-section');
-    if (introSection && scrolled < window.innerHeight) {
-        const leaves = document.querySelectorAll('.leaf');
-        leaves.forEach((leaf, index) => {
-            const speed = (index + 1) * 0.1;
-            leaf.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.05}deg)`;
-        });
-    }
-});
-
-// Add smooth reveal animation for about section
-const aboutObserver = new IntersectionObserver((entries) => {
+/* ===== Reveal sections as they scroll into view ===== */
+const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.animation = 'fadeInUp 1s ease forwards';
-            aboutObserver.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        // Stagger cards that sit side by side
+        const siblings = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+        el.style.transitionDelay = Math.min(siblings.indexOf(el), 5) * 80 + 'ms';
+        el.classList.add('visible');
+        revealObserver.unobserve(el);
     });
-}, { threshold: 0.2 });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-const aboutContent = document.querySelector('.about-content');
-if (aboutContent) {
-    aboutObserver.observe(aboutContent);
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ===== iMessage chat ===== */
+const chat = document.getElementById('chat');
+const repliesEl = document.getElementById('replies');
+
+const now = new Date();
+document.getElementById('chat-clock').textContent =
+    now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+const opening = [
+    'Hey! Thanks for stopping by.',
+    "I'm Erta. Tap a question below and I'll take you there."
+];
+
+const topics = [
+    { id: 'who', label: 'Who are you?', replies: [
+        { text: "I'm a third-year Honours CS student at Western, graduating April 2028. Bilingual too, je parle français!" },
+        { jump: 'More about me', href: '#about' }
+    ]},
+    { id: 'built', label: 'What have you built?', replies: [
+        { text: 'Well, most recently I built DODGE-1! It\'s a satellite flight computer on a Raspberry Pi that spots an incoming "asteroid" (okay, a ping-pong ball) and dodges it in a 3D simulation.' },
+        { text: 'Before that, a Chrome extension that flags fake Amazon reviews. Plus LeakSight, a journalling app, an AI closet and more.' },
+        { jump: 'See my projects', href: '#projects' }
+    ]},
+    { id: 'exp', label: 'Experience?', replies: [
+        { text: 'I interned at Dilka Immigration Services and led internals at Western AI.' },
+        { jump: 'See my experience', href: '#leadership' }
+    ]},
+    { id: 'matcha', label: 'Make me a matcha', replies: [
+        { text: 'Okay but how do YOU take it? Hot or iced?' },
+        { jump: 'Build your matcha', href: '#matcha' }
+    ]},
+    { id: 'book', label: 'What are you reading?', replies: [
+        { text: 'I pick a book every month. Here is this one.' },
+        { jump: 'Book of the month', href: '#book' }
+    ]},
+    { id: 'cv', label: 'Resume?', replies: [
+        { text: 'Of course!' },
+        { jump: 'Go to my resume', href: '#resume' }
+    ]},
+    { id: 'talk', label: "Let's talk", replies: [
+        { text: "Yay! I'd love to hear from you." },
+        { jump: 'Contact me', href: '#contact' }
+    ]}
+];
+
+let asked = [];
+let busy = false;
+let timers = [];
+
+function scrollChat() {
+    chat.scrollTop = chat.scrollHeight;
 }
 
-// Matcha Making Game - Interactive Matcha Creation (Unlimited Additions)
-class MatchaMakingGame {
-    constructor() {
-        this.temperature = 'hot'; // 'hot' or 'cold'
-        this.ingredientCounts = {
-            ice: 0,
-            matcha: 0,
-            milk: 0
-        };
-        this.layerHeights = {
-            ice: 0,
-            matcha: 0,
-            milk: 0,
-            foam: 0
-        };
-        this.maxFill = 100; // Maximum fill percentage
-        this.currentFill = 0; // Current fill percentage
-        this.ingredientFillAmounts = {
-            ice: 5,      // Each ice cube adds 5%
-            matcha: 8,   // Each matcha addition adds 8%
-            milk: 10    // Each milk addition adds 10%
-        };
-        
-        this.init();
+function addBubble(side, text) {
+    const row = document.createElement('div');
+    row.className = 'msg ' + side;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    chat.appendChild(row);
+    return row;
+}
+
+function addJump(label, href) {
+    const row = document.createElement('div');
+    row.className = 'msg them';
+    const a = document.createElement('a');
+    a.className = 'jump-bubble';
+    a.href = href;
+    a.innerHTML = '<span></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+    a.querySelector('span').textContent = label;
+    row.appendChild(a);
+    chat.appendChild(row);
+}
+
+function showTyping(on) {
+    let t = chat.querySelector('.typing');
+    if (on && !t) {
+        t = document.createElement('div');
+        t.className = 'typing';
+        t.setAttribute('aria-label', 'Erta is typing');
+        t.innerHTML = '<span></span><span></span><span></span>';
+        chat.appendChild(t);
+    } else if (!on && t) {
+        t.remove();
     }
+    scrollChat();
+}
 
-    init() {
-        this.setupEventListeners();
-        this.resetGame();
-        this.updateTemperatureUI();
-    }
-
-    setupEventListeners() {
-        const tempButtons = document.querySelectorAll('.temp-btn');
-        const ingredientButtons = document.querySelectorAll('.ingredient-btn');
-        const resetBtn = document.getElementById('reset-matcha');
-
-        // Temperature selection
-        tempButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                this.selectTemperature(btn);
-            });
-        });
-
-        // Ingredient buttons
-        ingredientButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                this.addIngredient(btn);
-            });
-        });
-
-        // Reset button
-        if (resetBtn) {
-            resetBtn.addEventListener('click', () => {
-                this.resetGame();
-            });
-        }
-    }
-
-    selectTemperature(button) {
-        // Remove active class from all temperature buttons
-        document.querySelectorAll('.temp-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        
-        // Add active class to selected button
-        button.classList.add('active');
-        
-        // Update temperature
-        this.temperature = button.dataset.temp;
-        
-        // Update ice button availability
-        const iceBtn = document.getElementById('btn-ice');
-        if (iceBtn) {
-            if (this.temperature === 'cold') {
-                iceBtn.disabled = false;
-            } else {
-                iceBtn.disabled = true;
-                // Remove all ice if switching to hot
-                if (this.ingredientCounts.ice > 0) {
-                    this.removeAllIngredient('ice');
-                }
-            }
-        }
-        
-        // Reset and update display
-        this.resetGame();
-    }
-
-    addIngredient(button) {
-        const ingredient = button.dataset.ingredient;
-        
-        // Special check for ice
-        if (ingredient === 'ice' && this.temperature !== 'cold') {
-            return;
-        }
-
-        // Check if glass is full
-        const fillAmount = this.ingredientFillAmounts[ingredient];
-        if (this.currentFill + fillAmount > this.maxFill) {
-            // Can't add more - glass is full
-            this.showFullMessage();
-            return;
-        }
-
-        // Add ingredient
-        this.ingredientCounts[ingredient]++;
-        this.currentFill = Math.min(this.currentFill + fillAmount, this.maxFill);
-        
-        // Update button count display
-        this.updateButtonCount(ingredient);
-        
-        // Add visual layer and animation
-        this.animateIngredient(ingredient);
-        
-        // Update fill indicator
-        this.updateFillIndicator();
-        
-        // Update ingredient counts display
-        this.updateIngredientCounts();
-        
-        // Check if glass is full
-        if (this.currentFill >= this.maxFill) {
-            this.showResult();
-        }
-    }
-
-    updateButtonCount(ingredient) {
-        const countEl = document.getElementById(`count-${ingredient}`);
-        if (countEl) {
-            countEl.textContent = this.ingredientCounts[ingredient];
-        }
-    }
-
-    showFullMessage() {
-        const stepsText = document.getElementById('steps-text');
-        if (stepsText) {
-            const originalText = stepsText.textContent;
-            stepsText.textContent = '🍵 Glass is full! Click "Start Over" to make a new matcha.';
-            stepsText.style.color = 'var(--matcha-dark)';
-            stepsText.style.fontWeight = '600';
-            
-            setTimeout(() => {
-                stepsText.textContent = originalText;
-                stepsText.style.color = '';
-                stepsText.style.fontWeight = '';
-            }, 3000);
-        }
-    }
-
-    animateIngredient(ingredient) {
-        switch(ingredient) {
-            case 'ice':
-                this.addIce();
-                break;
-            case 'matcha':
-                this.addMatcha();
-                break;
-            case 'milk':
-                this.addMilk();
-                break;
-        }
-    }
-
-    addIce() {
-        const iceCubes = document.getElementById('ice-cubes');
-        if (iceCubes) {
-            iceCubes.style.display = 'flex';
-            // Add new ice cube
-            const newCube = document.createElement('div');
-            newCube.className = 'ice-cube';
-            iceCubes.appendChild(newCube);
-            // Animate new cube falling
-            setTimeout(() => {
-                newCube.style.animation = `iceFall 0.8s ease both`;
-            }, 10);
-        }
-        // Update ice layer height as percentage of current fill (ice fills up to 30% max)
-        const iceFill = this.ingredientCounts.ice * this.ingredientFillAmounts.ice;
-        this.layerHeights.ice = this.currentFill > 0 ? Math.min(30, (iceFill / this.currentFill) * 100) : 0;
-    }
-
-    addMatcha() {
-        const matchaLayer = document.getElementById('matcha-layer');
-        const whiskAnimation = document.getElementById('whisk-animation');
-        
-        // Show whisking animation (only sometimes to not be too repetitive)
-        if (whiskAnimation && this.ingredientCounts.matcha % 3 === 1) {
-            whiskAnimation.classList.add('active');
-            setTimeout(() => {
-                whiskAnimation.classList.remove('active');
-            }, 1000);
-        }
-        
-        // Add matcha layer with animation — matcha goes all the way to the bottom
-        setTimeout(() => {
-            if (matchaLayer) {
-                const matchaFill = this.ingredientCounts.matcha * this.ingredientFillAmounts.matcha;
-                const matchaHeight = this.currentFill > 0 ? (matchaFill / this.currentFill) * 100 : 0;
-                // Matcha extends from bottom (0) up through ice + matcha so green fills to the bottom
-                const totalHeight = this.layerHeights.ice + matchaHeight;
-
-                if (this.ingredientCounts.milk > 0) {
-                    matchaLayer.classList.add('with-milk');
-                } else {
-                    matchaLayer.classList.remove('with-milk');
-                }
-
-                matchaLayer.style.bottom = '0%';
-                matchaLayer.style.height = totalHeight + '%';
-                matchaLayer.classList.add('pouring');
-                this.layerHeights.matcha = matchaHeight;
-                setTimeout(() => {
-                    matchaLayer.classList.remove('pouring');
-                }, 1000);
-            }
-        }, 300);
-    }
-
-    addMilk() {
-        const milkLayer = document.getElementById('milk-layer');
-        const foamLayer = document.getElementById('foam-layer');
-        const milkPour = document.getElementById('milk-pour');
-        const matchaLayer = document.getElementById('matcha-layer');
-        
-        // Show milk pouring animation (every time for visual feedback)
-        if (milkPour) {
-            milkPour.classList.add('active');
-            setTimeout(() => {
-                milkPour.classList.remove('active');
-            }, 1500);
-        }
-        
-        // Add milk layer with animation
-        setTimeout(() => {
-            // Calculate milk height as percentage of current fill
-            const baseHeight = this.layerHeights.ice + this.layerHeights.matcha;
-            const milkFill = this.ingredientCounts.milk * this.ingredientFillAmounts.milk;
-            const totalMilkHeight = this.currentFill > 0 ? (milkFill / this.currentFill) * 100 : 0;
-            // Separate milk and foam - foam is up to 8% of total or 15% of milk height
-            const foamHeight = Math.min(8, totalMilkHeight * 0.15);
-            const milkHeight = totalMilkHeight - foamHeight;
-            
-            // Make matcha darker when milk is added
-            if (matchaLayer && this.ingredientCounts.matcha > 0) {
-                matchaLayer.classList.add('with-milk');
-            }
-            
-            if (milkLayer) {
-                milkLayer.style.height = milkHeight + '%';
-                milkLayer.style.bottom = baseHeight + '%';
-                milkLayer.classList.add('pouring');
-                setTimeout(() => {
-                    milkLayer.classList.remove('pouring');
-                }, 1000);
-            }
-            
-            if (foamLayer) {
-                foamLayer.style.height = foamHeight + '%';
-                foamLayer.style.bottom = (baseHeight + milkHeight) + '%';
-            }
-            
-            this.layerHeights.milk = milkHeight;
-            this.layerHeights.foam = foamHeight;
-        }, 300);
-    }
-
-    removeAllIngredient(ingredient) {
-        // Remove all of a specific ingredient
-        const removedFill = this.ingredientCounts[ingredient] * this.ingredientFillAmounts[ingredient];
-        this.ingredientCounts[ingredient] = 0;
-        this.currentFill = Math.max(0, this.currentFill - removedFill);
-        
-        // Reset layer
-        if (ingredient === 'ice') {
-            const iceCubes = document.getElementById('ice-cubes');
-            if (iceCubes) {
-                iceCubes.innerHTML = '';
-                iceCubes.style.display = 'none';
-            }
-            this.layerHeights.ice = 0;
-        } else if (ingredient === 'matcha') {
-            const matchaLayer = document.getElementById('matcha-layer');
-            if (matchaLayer) {
-                matchaLayer.style.height = '0%';
-                matchaLayer.classList.remove('with-milk');
-            }
-            this.layerHeights.matcha = 0;
-        } else if (ingredient === 'milk') {
-            const milkLayer = document.getElementById('milk-layer');
-            const foamLayer = document.getElementById('foam-layer');
-            const matchaLayer = document.getElementById('matcha-layer');
-            if (milkLayer) milkLayer.style.height = '0%';
-            if (foamLayer) foamLayer.style.height = '0%';
-            // Remove darker matcha effect when milk is removed
-            if (matchaLayer) {
-                matchaLayer.classList.remove('with-milk');
-            }
-            this.layerHeights.milk = 0;
-            this.layerHeights.foam = 0;
-        }
-        
-        // Update displays
-        this.updateButtonCount(ingredient);
-        this.updateFillIndicator();
-        this.updateIngredientCounts();
-    }
-
-    updateFillIndicator() {
-        const fillProgress = document.getElementById('fill-progress');
-        const fillPercentage = document.getElementById('fill-percentage');
-        
-        if (fillProgress) {
-            fillProgress.style.width = this.currentFill + '%';
-            // Change color based on fill level
-            if (this.currentFill >= 100) {
-                fillProgress.style.background = 'var(--matcha-dark)';
-            } else if (this.currentFill >= 75) {
-                fillProgress.style.background = 'var(--matcha-green)';
-            } else {
-                fillProgress.style.background = 'var(--matcha-light)';
-            }
-        }
-        
-        if (fillPercentage) {
-            fillPercentage.textContent = Math.round(this.currentFill) + '%';
-        }
-    }
-
-    updateIngredientCounts() {
-        const countsContainer = document.getElementById('ingredient-counts');
-        if (!countsContainer) return;
-        
-        const counts = [];
-        if (this.temperature === 'cold' && this.ingredientCounts.ice > 0) {
-            counts.push(`🧊 Ice: ${this.ingredientCounts.ice}`);
-        }
-        if (this.ingredientCounts.matcha > 0) {
-            counts.push(`🍃 Matcha: ${this.ingredientCounts.matcha}`);
-        }
-        if (this.ingredientCounts.milk > 0) {
-            counts.push(`🥛 Milk: ${this.ingredientCounts.milk}`);
-        }
-        
-        if (counts.length > 0) {
-            countsContainer.innerHTML = counts.map(count => 
-                `<span class="count-item">${count}</span>`
-            ).join('');
-        } else {
-            countsContainer.innerHTML = '';
-        }
-    }
-
-    showResult() {
-        const resultMessage = document.getElementById('result-message');
-        const resultTitle = resultMessage?.querySelector('.result-title');
-        const resultText = resultMessage?.querySelector('.result-text');
-        
-        if (!resultMessage) return;
-        
-        // Calculate percentages
-        const total = this.ingredientCounts.ice + this.ingredientCounts.matcha + this.ingredientCounts.milk;
-        const icePercent = total > 0 ? Math.round((this.ingredientCounts.ice / total) * 100) : 0;
-        const matchaPercent = total > 0 ? Math.round((this.ingredientCounts.matcha / total) * 100) : 0;
-        const milkPercent = total > 0 ? Math.round((this.ingredientCounts.milk / total) * 100) : 0;
-        
-        // Determine matcha style based on composition
-        let title, text;
-        
-        if (this.temperature === 'cold') {
-            if (icePercent > 40) {
-                title = '🧊 Extra Icy Matcha!';
-                text = `Super refreshing with ${icePercent}% ice! Perfect for hot days.`;
-            } else if (matchaPercent > 50) {
-                title = '🍃 Matcha-Forward Iced!';
-                text = `Strong matcha flavor (${matchaPercent}% matcha) with creamy milk.`;
-            } else if (milkPercent > 60) {
-                title = '🥛 Creamy Iced Latte!';
-                text = `Smooth and creamy with ${milkPercent}% milk. Delicious!`;
-            } else {
-                title = '✨ Balanced Iced Matcha!';
-                text = `Perfect balance: ${icePercent}% ice, ${matchaPercent}% matcha, ${milkPercent}% milk.`;
-            }
-        } else {
-            if (matchaPercent > 60) {
-                title = '🍃 Strong Hot Matcha!';
-                text = `Bold matcha flavor (${matchaPercent}% matcha). For true matcha lovers!`;
-            } else if (milkPercent > 70) {
-                title = '🥛 Creamy Matcha Latte!';
-                text = `Ultra creamy with ${milkPercent}% milk. So smooth!`;
-            } else {
-                title = '☕ Classic Hot Matcha Latte!';
-                text = `Perfect balance: ${matchaPercent}% matcha, ${milkPercent}% milk. Traditional and delicious!`;
-            }
-        }
-        
-        if (resultTitle) resultTitle.textContent = title;
-        if (resultText) resultText.textContent = text;
-        
-        resultMessage.style.display = 'block';
-        resultMessage.style.animation = 'fadeInUp 0.5s ease';
-    }
-
-    updateTemperatureUI() {
-        const steam = document.getElementById('steam');
-        const iceCubes = document.getElementById('ice-cubes');
-        
-        if (steam) {
-            steam.style.display = this.temperature === 'hot' ? 'flex' : 'none';
-        }
-    }
-
-    resetGame() {
-        // Reset all ingredients
-        this.ingredientCounts = {
-            ice: 0,
-            matcha: 0,
-            milk: 0
-        };
-        this.currentFill = 0;
-        this.layerHeights = {
-            ice: 0,
-            matcha: 0,
-            milk: 0,
-            foam: 0
-        };
-        
-        // Reset visual layers
-        const matchaLayer = document.getElementById('matcha-layer');
-        const milkLayer = document.getElementById('milk-layer');
-        const foamLayer = document.getElementById('foam-layer');
-        const iceCubes = document.getElementById('ice-cubes');
-        const resultMessage = document.getElementById('result-message');
-        
-        if (matchaLayer) {
-            matchaLayer.style.height = '0%';
-            matchaLayer.style.bottom = '0%';
-            matchaLayer.classList.remove('pouring');
-            matchaLayer.classList.remove('with-milk');
-        }
-        if (milkLayer) {
-            milkLayer.style.height = '0%';
-            milkLayer.style.bottom = '0%';
-            milkLayer.classList.remove('pouring');
-        }
-        if (foamLayer) {
-            foamLayer.style.height = '0%';
-            foamLayer.style.bottom = '0%';
-        }
-        if (iceCubes) {
-            iceCubes.innerHTML = '';
-            iceCubes.style.display = 'none';
-        }
-        if (resultMessage) resultMessage.style.display = 'none';
-        
-        // Reset button counts
-        document.querySelectorAll('.ingredient-count').forEach(el => {
-            el.textContent = '0';
-        });
-        
-        // Reset buttons (never disabled except ice when hot)
-        document.querySelectorAll('.ingredient-btn').forEach(btn => {
-            btn.classList.remove('added');
-            const ingredient = btn.dataset.ingredient;
-            if (ingredient === 'ice') {
-                btn.disabled = this.temperature !== 'cold';
-            } else {
-                btn.disabled = false;
-            }
-        });
-        
-        // Update displays
-        this.updateTemperatureUI();
-        this.updateFillIndicator();
-        this.updateIngredientCounts();
+function renderReplies() {
+    repliesEl.innerHTML = '';
+    if (busy) return;
+    const left = topics.filter(t => !asked.includes(t.id));
+    left.forEach(t => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'reply-chip';
+        b.textContent = t.label;
+        b.addEventListener('click', () => send(t));
+        repliesEl.appendChild(b);
+    });
+    if (left.length === 0) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'reply-chip muted';
+        b.textContent = 'Start over';
+        b.addEventListener('click', resetChat);
+        repliesEl.appendChild(b);
     }
 }
 
-// Initialize game when page loads
-let matchaGame;
-document.addEventListener('DOMContentLoaded', () => {
-    // Update footer year automatically
-    const yearEl = document.getElementById('current-year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
+function send(topic) {
+    if (busy) return;
+    busy = true;
+    asked.push(topic.id);
+    chat.querySelectorAll('.delivered').forEach(d => d.remove());
 
-    matchaGame = new MatchaMakingGame();
-    
-    // Resume card click handler
-    const resumeCard = document.getElementById('resume-card');
-    const emailMessage = document.getElementById('resume-email-message');
-    const closeButton = document.getElementById('close-email-message');
-    
-    if (resumeCard && emailMessage) {
-        resumeCard.addEventListener('click', () => {
-            resumeCard.style.display = 'none';
-            emailMessage.style.display = 'block';
-        });
-    }
-    
-    if (closeButton && resumeCard && emailMessage) {
-        closeButton.addEventListener('click', () => {
-            emailMessage.style.display = 'none';
-            resumeCard.style.display = 'block';
-        });
-    }
-    
-    // Photo Gallery Slider
-    // TO ADD YOUR OWN PHOTOS:
-    // 1. Create a folder called "photos" in your project directory
-    // 2. Add your photos to that folder (jpg, png, etc.)
-    // 3. Update the src paths below to match your photo filenames
-    // 4. Update the captions to describe each photo
-    const photoData = [
-        {
-            src: 'Photos/image2.jpeg',  // Change this to your photo filename (e.g., 'photos/hiking.jpg')
-            caption: 'Me hiking in Albania'  // Update this caption
-        },
-        {
-            src: 'Photos/image3.jpeg',  // Change this to your photo filename
-            caption: 'Trying snowboard for the first time (Very hard)'  // Update this caption
-        },
-        {
-            src: 'Photos/image4.jpeg',  // Change this to your photo filename
-            caption: 'Walking through Frankfurt, Germany'  // Update this caption
-        },
-        {
-            src: 'Photos/image5.jpeg',  // Change this to your photo filename
-            caption: 'Dad and I connecting with the classics'  // Update this caption
-        },
-        {
-            src: 'Photos/image6.jpeg',  // Change this to your photo filename
-            caption: 'Match day in the city'  // Update this caption
-        }
-        // You can add more photos by copying the format above and adding more objects to this array
-    ];
-    
-    let currentPhotoIndex = 0;
-    const currentPhotoImg = document.getElementById('current-photo-img');
-    const currentPhotoCaption = document.getElementById('current-photo-caption');
-    const prevBtn = document.getElementById('prev-photo');
-    const nextBtn = document.getElementById('next-photo');
-    const photoIndicators = document.getElementById('photo-indicators');
-    const photoModal = document.getElementById('photo-modal');
-    const modalImage = document.getElementById('modal-image');
-    const modalCaption = document.getElementById('modal-caption');
-    const modalClose = document.getElementById('modal-close');
-    const modalOverlay = photoModal?.querySelector('.modal-overlay');
-    
-    // Create photo indicators
-    if (photoIndicators) {
-        photoData.forEach((_, index) => {
-            const indicator = document.createElement('div');
-            indicator.className = 'photo-indicator';
-            if (index === 0) indicator.classList.add('active');
-            indicator.addEventListener('click', () => {
-                goToPhoto(index);
-            });
-            photoIndicators.appendChild(indicator);
-        });
-    }
-    
-    // Function to update photo display
-    function updatePhoto(index) {
-        if (index < 0 || index >= photoData.length) return;
-        
-        currentPhotoIndex = index;
-        const photo = photoData[index];
-        
-        if (currentPhotoImg && photo) {
-            currentPhotoImg.src = photo.src;
-            currentPhotoImg.alt = photo.caption;
-        }
-        
-        if (currentPhotoCaption && photo) {
-            currentPhotoCaption.textContent = photo.caption;
-        }
-        
-        // Update indicators
-        if (photoIndicators) {
-            const indicators = photoIndicators.querySelectorAll('.photo-indicator');
-            indicators.forEach((indicator, i) => {
-                if (i === index) {
-                    indicator.classList.add('active');
-                } else {
-                    indicator.classList.remove('active');
-                }
-            });
-        }
-    }
-    
-    // Function to go to specific photo
-    function goToPhoto(index) {
-        updatePhoto(index);
-    }
-    
-    // Function to go to next photo
-    function nextPhoto() {
-        const nextIndex = (currentPhotoIndex + 1) % photoData.length;
-        updatePhoto(nextIndex);
-    }
-    
-    // Function to go to previous photo
-    function prevPhoto() {
-        const prevIndex = (currentPhotoIndex - 1 + photoData.length) % photoData.length;
-        updatePhoto(prevIndex);
-    }
-    
-    // Event listeners for navigation buttons
-    if (nextBtn) {
-        nextBtn.addEventListener('click', nextPhoto);
-    }
-    
-    if (prevBtn) {
-        prevBtn.addEventListener('click', prevPhoto);
-    }
-    
-    // Click on photo to open modal
-    if (currentPhotoImg) {
-        currentPhotoImg.addEventListener('click', () => {
-            const photo = photoData[currentPhotoIndex];
-            if (photo && photoModal && modalImage && modalCaption) {
-                modalImage.src = photo.src;
-                modalImage.alt = photo.caption;
-                modalCaption.textContent = photo.caption;
-                photoModal.classList.add('active');
-                document.body.style.overflow = 'hidden';
+    const row = addBubble('me', topic.label);
+    const delivered = document.createElement('div');
+    delivered.className = 'delivered';
+    delivered.textContent = 'Delivered';
+    row.appendChild(delivered);
+
+    renderReplies();
+    showTyping(true);
+
+    const delay = reduceMotion ? 300 : 850;
+    topic.replies.forEach((r, i) => {
+        timers.push(setTimeout(() => {
+            showTyping(false);
+            if (r.jump) addJump(r.jump, r.href);
+            else addBubble('them', r.text);
+            const last = i === topic.replies.length - 1;
+            if (last) {
+                busy = false;
+                renderReplies();
+            } else {
+                showTyping(true);
             }
-        });
-    }
-    
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
-        if (photoModal?.classList.contains('active')) {
-            if (e.key === 'Escape') {
-                closeModal();
-            } else if (e.key === 'ArrowLeft') {
-                prevPhoto();
-            } else if (e.key === 'ArrowRight') {
-                nextPhoto();
-            }
-        } else {
-            // Navigate gallery with arrow keys when not in modal
-            if (e.key === 'ArrowLeft') {
-                prevPhoto();
-            } else if (e.key === 'ArrowRight') {
-                nextPhoto();
-            }
-        }
+            scrollChat();
+        }, delay * (i + 1)));
     });
-    
-    // Close modal
-    function closeModal() {
-        if (photoModal) {
-            photoModal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    }
-    
-    if (modalClose) {
-        modalClose.addEventListener('click', closeModal);
-    }
-    
-    if (modalOverlay) {
-        modalOverlay.addEventListener('click', closeModal);
-    }
-    
-    // Initialize with first photo
-    updatePhoto(0);
-    
-    // Book of the Month functionality (by year + month)
-    const monthNames = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    
-    // Book data by year and month. Add your reads per year.
-    const booksByYear = {
-        2025: {
-            'January': { title: 'The Seven Husbands of Evelyn Hugo', author: 'Taylor Jenkins Reid', image: 'Photos/7husbands.jpg' },
-            'March': { title: 'Where the Crawdads Sing', author: 'Delia Owens', image: 'Photos/Crawdads.jpg' },
-            'May': { title: 'A Thousand Splendid Suns', author: 'Khaled Hosseini', image: 'Photos/SplendidSuns.jpg' },
-            'June': { title: 'People We Meet On Vacation', author: 'Emily Henry', image: 'Photos/PeopleWeMeet.jpg' },
-            'July': { title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', image: 'Photos/GreatGatsby.jpg' },
-            'August': { title: "Don't Believe Everything You Think", author: 'Joseph Nguyen', image: 'Photos/DB.jpg' },
-            'September': { title: 'Cold Blood', author: 'Robert Bryndza', image: 'Photos/ColdBlood.jpg' },
-            'October': { title: 'The Midnight Library', author: 'Matt Haig', image: 'Photos/MidnightLib.jpg' },
-            'December': { title: 'The Let Them Theory', author: 'Mel Robbins', image: 'Photos/LetThem.jpg' },
-        },
-        2026: {
-            'January': { title: 'The Silent Patient', author: 'Alex Michaelides', image: 'Photos/SilentPatient.jpg' },
-            'February': { title: 'The Fatal Witness', author: 'Robert Bryndza', image: 'Photos/FatalWit.jpg' },
-            'April': { title: 'The Mountain Is You', author: 'Brianna Wiest', image: 'Photos/Mountainisyou.png' },
-        },
-    };
+}
 
-    const currentDate = new Date();
-    const yearsAvailable = Object.keys(booksByYear).map(Number).sort((a, b) => b - a);
-    const defaultYear = yearsAvailable.includes(currentDate.getFullYear())
-        ? currentDate.getFullYear()
-        : yearsAvailable[0];
-    const currentMonthIndex = currentDate.getMonth();
-    const currentMonth = monthNames[currentMonthIndex];
-    
-    let selectedYear = defaultYear;
-    let selectedMonth = currentMonth;
-    
-    const yearButtonsContainer = document.getElementById('year-buttons');
-    const monthButtonsContainer = document.getElementById('month-buttons');
-    const monthSelectorLabel = document.getElementById('month-selector-label');
-    
-    // Build year buttons (2025 Reads, 2026 Reads, etc.)
-    if (yearButtonsContainer) {
-        Object.keys(booksByYear).sort().forEach(year => {
-            const btn = document.createElement('button');
-            btn.className = 'year-btn';
-            btn.textContent = `${year} Reads`;
-            btn.dataset.year = year;
-            if (parseInt(year) === selectedYear) btn.classList.add('active');
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                selectedYear = parseInt(btn.dataset.year);
-                updateMonthLabel();
-                renderMonthButtons();
-                const yearData = booksByYear[selectedYear];
-                if (yearData && !yearData[selectedMonth]) {
-                    selectedMonth = monthNames.find(m => yearData[m]);
-                }
-                displayBook(selectedYear, selectedMonth);
-            });
-            yearButtonsContainer.appendChild(btn);
-        });
-    }
-    
-    function updateMonthLabel() {
-        if (monthSelectorLabel) monthSelectorLabel.textContent = `${selectedYear} — Select Month`;
-    }
-    
-    function renderMonthButtons() {
-        if (!monthButtonsContainer) return;
-        monthButtonsContainer.innerHTML = '';
-        const yearData = booksByYear[selectedYear];
-        if (!yearData) return;
-        
-        monthNames.filter(month => yearData[month]).forEach(month => {
-            const btn = document.createElement('button');
-            btn.className = 'month-btn';
-            btn.textContent = month;
-            btn.dataset.month = month;
-            if (month === selectedMonth) btn.classList.add('active');
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                selectedMonth = btn.dataset.month;
-                displayBook(selectedYear, selectedMonth);
-            });
-            monthButtonsContainer.appendChild(btn);
-        });
-    }
-    
-    function displayBook(year, month) {
-        const yearData = booksByYear[year];
-        if (!yearData) return;
-        const book = yearData[month];
-        if (!book) return;
-        
-        const monthTitle = document.getElementById('book-month-title');
-        const bookTitle = document.getElementById('book-title');
-        const bookAuthor = document.getElementById('book-author');
-        const bookCoverImg = document.getElementById('book-cover-img');
-        const bookFront = document.querySelector('.book-front');
+function resetChat() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    asked = [];
+    busy = false;
+    chat.querySelectorAll('.msg, .typing').forEach(n => n.remove());
+    opening.forEach(t => addBubble('them', t));
+    renderReplies();
+    scrollChat();
+}
 
-        if (monthTitle) monthTitle.textContent = `${month} ${year} Book of the Month`;
-        if (bookTitle) bookTitle.textContent = book.title;
-        if (bookAuthor) bookAuthor.textContent = book.author === '—' ? '' : `By ${book.author}`;
-        if (bookCoverImg && book.image) {
-            bookCoverImg.src = book.image;
-            bookCoverImg.style.display = 'block';
-            if (bookFront) bookFront.style.background = 'none';
-        }
-    }
-    
-    updateMonthLabel();
-    renderMonthButtons();
-    displayBook(selectedYear, selectedMonth);
+resetChat();
+
+/* ===== Matcha game ===== */
+const MAX = 4;
+const UNIT = 10.5;   // % of the cup per scoop or splash
+const FRESH = { iced: true, ice: 3, matcha: 2, milk: 3, flavour: 'plain' };
+const EMPTY = { iced: true, ice: 0, matcha: 0, milk: 0, flavour: 'plain' };
+const FLAVOURS = {
+    plain: { label: 'Plain', rgb: [255, 255, 255] },
+    vanilla: { label: 'Vanilla', rgb: [240, 214, 150] },
+    strawberry: { label: 'Strawberry', rgb: [232, 106, 124] },
+    honey: { label: 'Honey', rgb: [224, 155, 45] }
+};
+const TEA = [123, 160, 91];
+const MILK = [243, 235, 221];
+
+/* Customers: each "wants" line is shown on the ticket and checked after whisking */
+const ORDERS = [
+    { who: 'The 8 a.m. lecture', says: '"I need to be awake. Now."', wants: [
+        ['Hot', d => !d.iced], ['At least 3 scoops of matcha', d => d.matcha >= 3], ['Just 1 splash of milk', d => d.milk === 1]] },
+    { who: 'The sweet tooth', says: '"Make it pink. Make it pretty."', wants: [
+        ['Iced', d => d.iced], ['Strawberry', d => d.flavour === 'strawberry'], ['More milk than matcha', d => d.matcha > 0 && d.milk > d.matcha]] },
+    { who: 'The purist', says: '"Matcha. That is the whole order."', wants: [
+        ['Hot', d => !d.iced], ['2 scoops of matcha', d => d.matcha === 2], ['No milk, no flavour', d => !d.milk && d.flavour === 'plain']] },
+    { who: 'The patio regular', says: '"It is boiling out there."', wants: [
+        ['Iced, with all 4 ice cubes', d => d.iced && d.ice === 4], ['Equal matcha and milk', d => d.matcha > 0 && d.matcha === d.milk], ['Vanilla', d => d.flavour === 'vanilla']] },
+    { who: 'The library all-nighter', says: '"Something cozy, but it has to work."', wants: [
+        ['Hot', d => !d.iced], ['Honey', d => d.flavour === 'honey'], ['4 scoops of matcha', d => d.matcha === 4], ['At least 2 splashes of milk', d => d.milk >= 2]] },
+    { who: 'The first-timer', says: '"I have never tried it. Go easy on me."', wants: [
+        ['Iced, 1 or 2 ice cubes', d => d.iced && d.ice >= 1 && d.ice <= 2], ['1 scoop of matcha', d => d.matcha === 1], ['At least 3 splashes of milk', d => d.milk >= 3], ['Any flavour but plain', d => d.flavour !== 'plain']] }
+];
+
+const $ = id => document.getElementById(id);
+const stage = $('cup-stage');
+const whiskBtn = $('whisk-btn');
+const orderBtn = $('order-btn');
+const tempButtons = document.querySelectorAll('.segmented button');
+const rowsUI = {};
+const drink = { ...FRESH };
+let phase = 'build';   // build, whisking, done
+let whiskTimer;
+let order = null;
+let streak = 0;
+
+/* Any change to the drink means it needs whisking again */
+function changeDrink(changes) {
+    clearTimeout(whiskTimer);
+    phase = 'build';
+    Object.assign(drink, changes);
+    renderMatcha();
+}
+
+[['ice', 'Ice'], ['matcha', 'Matcha'], ['milk', 'Milk']].forEach(([key, name]) => {
+    const row = document.createElement('div');
+    row.className = 'ingredient';
+    row.innerHTML = `
+        <span>${name}</span>
+        <div class="counter">
+            <button type="button" class="ctr" aria-label="Remove ${name.toLowerCase()}">−</button>
+            <output aria-live="polite"></output>
+            <button type="button" class="ctr" aria-label="Add ${name.toLowerCase()}">+</button>
+        </div>`;
+    const [minus, plus] = row.querySelectorAll('button');
+    minus.addEventListener('click', () => changeDrink({ [key]: drink[key] - 1 }));
+    plus.addEventListener('click', () => changeDrink({ [key]: drink[key] + 1 }));
+    rowsUI[key] = { row, minus, plus, out: row.querySelector('output') };
+    $('ingredients').appendChild(row);
 });
+
+Object.entries(FLAVOURS).forEach(([key, f]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'flavour';
+    b.dataset.flavour = key;
+    b.textContent = f.label;
+    b.style.setProperty('--dot', `rgb(${f.rgb})`);
+    b.addEventListener('click', () => changeDrink({ flavour: key }));
+    $('flavours').appendChild(b);
+});
+
+function drinkName(d) {
+    const temp = d.iced ? 'Iced' : 'Hot';
+    const flavour = d.flavour === 'plain' ? '' : d.flavour + ' ';
+    if (!d.matcha && !d.milk) return d.flavour === 'plain' ? 'An empty cup' : `Just ${d.flavour}`;
+    if (!d.matcha) return `${temp} ${flavour}milk`;
+    return `${temp} ${flavour}${d.milk ? 'matcha latte' : 'matcha'}`;
+}
+
+function verdictFor(d) {
+    if (!d.matcha) return 'Lovely, but you forgot the matcha.';
+    if (d.matcha === MAX && !d.milk) return 'Straight to the point. See you at 3 a.m.';
+    if (!d.milk) return 'A purist. Respect.';
+    if (d.matcha > d.milk) return 'Bold and grassy. You take this seriously.';
+    if (d.flavour === 'strawberry') return 'Pink, green and extremely photogenic.';
+    if (d.flavour === 'honey') return 'Cozy. Best served with a good book.';
+    if (d.flavour === 'vanilla') return 'Smooth and sweet. Hard to argue with that.';
+    if (d.milk - d.matcha >= 2) return 'Creamy, gentle, basically a hug.';
+    return 'Perfectly balanced. Cafe quality.';
+}
+
+function renderMatcha() {
+    const done = phase === 'done';
+    const hasFlavour = drink.flavour !== 'plain';
+    const ice = drink.iced ? drink.ice : 0;
+    const parts = { tea: drink.matcha * UNIT, milk: drink.milk * UNIT, syrup: hasFlavour ? 7 : 0 };
+    const total = parts.tea + parts.milk + parts.syrup;
+
+    Object.entries(rowsUI).forEach(([key, ui]) => {
+        const off = key === 'ice' && !drink.iced;
+        ui.row.classList.toggle('off', off);
+        ui.out.textContent = off ? 0 : drink[key];
+        ui.minus.disabled = off || drink[key] === 0;
+        ui.plus.disabled = off || drink[key] === MAX;
+    });
+    tempButtons.forEach(b => {
+        const on = (b.dataset.temp === 'iced') === drink.iced;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+    });
+    document.querySelectorAll('.flavour').forEach(b => {
+        const on = b.dataset.flavour === drink.flavour;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+    });
+
+    /* Separate layers until whisked, then one blended colour */
+    const colours = { tea: TEA, milk: MILK, syrup: FLAVOURS[drink.flavour].rgb };
+    const weight = { tea: parts.tea * 3, milk: parts.milk, syrup: parts.syrup };   // matcha tints strongly
+    const weights = weight.tea + weight.milk + weight.syrup || 1;
+    const mixed = [0, 1, 2].map(i => Math.round(
+        Object.keys(weight).reduce((sum, k) => sum + weight[k] * colours[k][i], 0) / weights));
+    Object.keys(parts).forEach(k => {
+        const el = $(k + '-layer');
+        el.style.height = parts[k] + '%';
+        el.style.backgroundColor = `rgb(${phase === 'build' ? colours[k] : mixed})`;
+    });
+    $('foam-layer').style.height = done && drink.matcha ? '5%' : '0';
+
+    const cubes = $('cubes');
+    while (cubes.children.length > ice) cubes.lastChild.remove();
+    while (cubes.children.length < ice) {
+        const cube = document.createElement('div');
+        cube.className = 'cube';
+        cubes.appendChild(cube);
+    }
+    cubes.style.bottom = `max(8px, calc(${total}% - 28px))`;
+
+    stage.classList.toggle('hot', !drink.iced);
+    stage.classList.toggle('whisking', phase === 'whisking');
+    stage.classList.toggle('steaming', !drink.iced && total > 0);
+
+    const name = drinkName(drink);
+    $('cup').setAttribute('aria-label', name);
+    whiskBtn.disabled = total === 0 || phase !== 'build';
+    whiskBtn.textContent = phase === 'whisking' ? 'Whisking...' : done ? 'Whisked' : 'Whisk it';
+    orderBtn.textContent = order ? 'Next order' : 'Take an order';
+
+    /* Order ticket */
+    $('ticket').hidden = !order;
+    let served = false;
+    if (order) {
+        $('ticket-who').textContent = order.who;
+        $('ticket-says').textContent = order.says;
+        $('ticket-streak').textContent = streak ? `Streak: ${streak}` : '';
+        $('ticket-list').replaceChildren(...order.wants.map(([label, test]) => {
+            const li = document.createElement('li');
+            li.textContent = label;
+            if (done) {
+                li.className = test(drink) ? 'ok' : 'miss';
+                li.setAttribute('aria-label', `${label}: ${test(drink) ? 'correct' : 'not quite'}`);
+            }
+            return li;
+        }));
+        served = order.wants.every(([, test]) => test(drink));
+    }
+
+    $('drink-name').textContent = done && order ? (served ? 'Order up!' : 'Not quite') : name;
+    $('verdict-text').textContent =
+        phase === 'whisking' ? 'Zigzag, not circles.'
+        : !done ? (total ? 'Whisk it when you are ready.' : 'Add some matcha to get started.')
+        : !order ? verdictFor(drink)
+        : served ? `${name}, exactly as asked.`
+        : 'Check the ticket, tweak it and whisk again.';
+}
+
+tempButtons.forEach(b => b.addEventListener('click', () => changeDrink({ iced: b.dataset.temp === 'iced' })));
+
+whiskBtn.addEventListener('click', () => {
+    phase = 'whisking';
+    renderMatcha();
+    // On phones the cup sits below the buttons, so bring it into view
+    const wrap = document.querySelector('.cup-wrap');
+    if (wrap.getBoundingClientRect().bottom > window.innerHeight) {
+        wrap.scrollIntoView({ block: 'end', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    whiskTimer = setTimeout(() => {
+        phase = 'done';
+        if (order && !order.scored) {
+            const right = order.wants.every(([, test]) => test(drink));
+            streak = right ? streak + 1 : 0;
+            order.scored = right;   // a finished order only counts once
+        }
+        renderMatcha();
+    }, reduceMotion ? 200 : 1500);
+});
+
+orderBtn.addEventListener('click', () => {
+    if (order && !order.scored) streak = 0;   // skipping an order ends the streak
+    const others = ORDERS.filter(o => !order || o.who !== order.who);
+    order = { ...others[Math.floor(Math.random() * others.length)], scored: false };
+    changeDrink({ ...EMPTY });
+});
+
+$('matcha-reset').addEventListener('click', () => {
+    order = null;
+    streak = 0;
+    changeDrink({ ...FRESH });
+});
+
+renderMatcha();
+
+/* ===== Small extras ===== */
+document.getElementById('year').textContent = now.getFullYear();
+
+/* ===== Email picker: choose Gmail / Outlook / Yahoo / default app / copy ===== */
+(() => {
+    const EMAIL = 'ertatema7@gmail.com';
+    const to = encodeURIComponent(EMAIL);
+    const options = [
+        { label: 'Gmail', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}` },
+        { label: 'Outlook', href: `https://outlook.live.com/mail/0/deeplink/compose?to=${to}` },
+        { label: 'Yahoo Mail', href: `https://compose.mail.yahoo.com/?to=${to}` },
+        { label: 'Default mail app', href: `mailto:${EMAIL}` },
+    ];
+
+    const menu = document.createElement('div');
+    menu.className = 'email-menu';
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    menu.innerHTML = options.map(o =>
+        `<a role="menuitem" href="${o.href}"${o.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${o.label}</a>`
+    ).join('') + `<button type="button" role="menuitem" class="email-copy">Copy address</button>`;
+    document.body.appendChild(menu);
+
+    const copyBtn = menu.querySelector('.email-copy');
+    let opener = null;
+
+    function close() {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        opener?.setAttribute('aria-expanded', 'false');
+        opener = null;
+    }
+
+    function open(link) {
+        opener = link;
+        link.setAttribute('aria-expanded', 'true');
+        copyBtn.textContent = 'Copy address';
+        menu.hidden = false;
+        const r = link.getBoundingClientRect();
+        const w = menu.offsetWidth;
+        const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+        const below = r.bottom + 8 + menu.offsetHeight < window.innerHeight;
+        const top = below ? r.bottom + 8 : r.top - menu.offsetHeight - 8;
+        menu.style.left = `${left + window.scrollX}px`;
+        menu.style.top = `${top + window.scrollY}px`;
+        menu.querySelector('a').focus();
+    }
+
+    document.querySelectorAll('.email-link').forEach(link => {
+        link.setAttribute('aria-haspopup', 'menu');
+        link.setAttribute('aria-expanded', 'false');
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            opener === link ? close() : (close(), open(link));
+        });
+    });
+
+    menu.addEventListener('click', e => {
+        if (e.target === copyBtn) {
+            navigator.clipboard?.writeText(EMAIL).then(
+                () => { copyBtn.textContent = 'Copied!'; setTimeout(close, 900); },
+                () => { copyBtn.textContent = EMAIL; }
+            ) ?? (copyBtn.textContent = EMAIL);
+            e.stopPropagation();
+            return;
+        }
+        if (e.target.closest('a')) close();
+    });
+
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !menu.hidden) { const o = opener; close(); o?.focus(); }
+    });
+    window.addEventListener('resize', close);
+})();
+
+/* ===== Skills: shade each card's tags light → dark in that card's colour ===== */
+(() => {
+    const hex = h => { h = h.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    const lum = rgb => {
+        const [r, g, b] = rgb.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+        return .2126 * r + .7152 * g + .0722 * b;
+    };
+    const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+
+    document.querySelectorAll('.skill-category').forEach(card => {
+        const cs = getComputedStyle(card);
+        const light = hex(cs.getPropertyValue('--c-tag'));
+        const mid = hex(cs.getPropertyValue('--c'));
+        const dark = hex(cs.getPropertyValue('--c-ink'));
+        const white = [255, 255, 255];
+        const deep = mix(dark, [0, 0, 0], .6);   // extra-dark text for mid-tone tags
+        const pickText = bg => {
+            const opts = [dark, white, deep];
+            return opts.find(o => contrast(bg, o) >= 4.5) || opts.reduce((a, b) => contrast(bg, a) >= contrast(bg, b) ? a : b);
+        };
+        const tags = card.querySelectorAll('.skill-tags span');
+        const n = tags.length;
+        tags.forEach((tag, i) => {
+            const t = n > 1 ? i / (n - 1) : 0;
+            const bg = t <= .5 ? mix(light, mid, t * 2) : mix(mid, dark, (t - .5) * 2);
+            tag.style.background = `rgb(${bg})`;
+            tag.style.color = `rgb(${pickText(bg)})`;
+        });
+    });
+})();

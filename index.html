@@ -3,606 +3,344 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Computer Science Major</title>
+    <title>Erta Tema - Portfolio</title>
+    <meta name="description" content="Erta Tema, Computer Science student at Western University. Projects, skills and experience.">
     <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">Portfolio</div>
+    <nav class="navbar" aria-label="Main">
+        <div class="container nav-inner">
+            <a href="#home" class="nav-brand">Erta Tema</a>
             <ul class="nav-menu">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#what-i-do">What I Do</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#leadership">Leadership</a></li>
-                <li><a href="#book-of-month">Book of Month</a></li>
-                <li><a href="#resume">Resume</a></li>
-                <li><a href="#matcha-game">Matcha Game</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#leadership" class="nav-link">Leadership</a></li>
+                <li><a href="#matcha" class="nav-link">Matcha</a></li>
+                <li><a href="#resume" class="nav-link">Resume</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
 
-    <!-- Intro Section -->
-    <section id="home" class="intro-section">
-        <!-- Branch decorations -->
-        <svg class="branch branch-top-left" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-            <g stroke="#8aab8c" stroke-linecap="round" fill="none">
-                <path d="M0 300 Q60 200 120 150" stroke-width="4"/>
-                <path d="M120 150 Q170 80 200 20" stroke-width="3"/>
-                <path d="M120 150 Q80 100 60 60" stroke-width="2.5"/>
-                <path d="M170 100 Q140 70 130 40" stroke-width="2"/>
-                <path d="M150 120 Q180 90 210 80" stroke-width="2"/>
-                <path d="M90 180 Q60 160 30 170" stroke-width="2"/>
-                <path d="M100 165 Q75 140 55 120" stroke-width="1.5"/>
-                <path d="M200 20 Q220 5 240 0" stroke-width="2"/>
-            </g>
-        </svg>
-        <svg class="branch branch-bottom-right" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-            <g stroke="#8aab8c" stroke-linecap="round" fill="none">
-                <path d="M300 0 Q240 100 180 150" stroke-width="4"/>
-                <path d="M180 150 Q130 220 100 280" stroke-width="3"/>
-                <path d="M180 150 Q220 200 240 240" stroke-width="2.5"/>
-                <path d="M130 200 Q160 230 170 260" stroke-width="2"/>
-                <path d="M150 180 Q120 210 90 220" stroke-width="2"/>
-                <path d="M210 100 Q240 120 270 110" stroke-width="2"/>
-                <path d="M200 115 Q225 140 245 160" stroke-width="1.5"/>
-                <path d="M100 280 Q80 295 60 300" stroke-width="2"/>
-            </g>
-        </svg>
-        <div class="intro-content">
-            <div class="intro-text">
-                <h1 class="intro-title">Hi, I'm <span class="highlight">Erta Tema</span></h1>
-                <p class="intro-subtitle">Computer Science Student & Passionate Developer</p>
-                <p class="intro-description">Welcome to my digital garden. A collection of things I'm building, breaking, and rebuilding</p>
-                <div class="intro-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#about" class="btn btn-secondary">Learn More</a>
-                </div>
-                <div class="social-links">
-                    <a href="https://github.com/etema23" target="_blank" class="social-link" aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                        GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/erta-tema-b980332ab" target="_blank" class="social-link" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                        LinkedIn
-                    </a>
-                    <a href="mailto:ertatema7@gmail.com" class="social-link" aria-label="Email">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-                        Email
+    <!-- Hero: iMessage chat -->
+    <section id="home" class="hero">
+        <div class="container hero-inner">
+            <div class="hero-content enter">
+                <p class="eyebrow">Computer Science @ Western</p>
+                <h1 class="hero-title">Hi, I'm Erta.<br>Text me anything.</h1>
+                <p class="hero-description">
+                    A collection of things I'm building, breaking, and rebuilding.
+                    Tap a question in the chat and I'll take you there, or just scroll.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">View my work</a>
+                    <a href="#about" class="btn btn-secondary">
+                        Skip the chat
+                        <svg class="nudge" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
                     </a>
                 </div>
+                <div class="hero-links">
+                    <a href="https://github.com/etema23" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/erta-tema-b980332ab" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="mailto:ertatema7@gmail.com" class="email-link">Email</a>
+                </div>
             </div>
-            <div class="intro-decoration">
-                <div class="leaf leaf-1"></div>
-                <div class="leaf leaf-2"></div>
-                <div class="leaf leaf-3"></div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
 
-    <div class="section-arrow"><a href="#about" class="section-arrow-link">↓</a></div>
-
-    <!-- About Me Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <!-- 
-                        TO ADD YOUR PHOTO:
-                        1. Add your photo file to your project (e.g., in a "photos" folder or root directory)
-                        2. Replace the src below with your photo path (e.g., "photos/profile.jpg" or "profile.jpg")
-                        3. Update the alt text with your name
-                    -->
-                    <!-- Update the src below to match your saved photo filename -->
-                    <img src="Photos/image1.jpg" alt="Erta Tema" class="profile-photo">
-                    <div class="image-placeholder">
-                        <span>👤</span>
+            <div class="phone enter enter-delay" aria-label="Chat with Erta">
+                <div class="phone-screen">
+                    <header class="chat-header">
+                        <div class="avatar" aria-hidden="true">E</div>
+                        <div class="chat-name">
+                            Erta Tema
+                            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6C6C70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+                        </div>
+                    </header>
+                    <div class="chat" id="chat" role="log" aria-live="polite">
+                        <div class="chat-time"><strong>Today</strong> <span id="chat-clock"></span></div>
                     </div>
-                </div>
-                <div class="about-text">
-                    <p class="about-intro">I'm a passionate Computer Science major with a deep love for problem-solving and innovation.</p>
-                    <p>I've spent my time as a Computer Science major building a strong foundation in software development and system design. I love the challenge of turning complex logic into something elegant and efficient. I am always exploring new tech to stay sharp, but I make sure to leave plenty of room for life outside the terminal.</p>
-                    <p>When the laptop is closed, I am usually out chasing my next experience, whether it's exploring a hidden section in the city or hopping on a flight to the other side of the world. You can often find me on the volleyball court or in my kitchen trying to master the perfect matcha. I am also a huge reader and I am constantly on the hunt for my next great find, so check out my Book of the Month section to see what I am currently diving into. If you have a book that is a must-read, I would love to hear your recommendation.😊</p>
-                    <div class="about-stats">
+                    <div class="chat-footer">
+                        <div class="replies" id="replies"></div>
+                        <div class="input-bar" aria-hidden="true">
+                            <span>Tap a reply above</span>
+                            <span class="send">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                            </span>
                         </div>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Photo Gallery -->
-            <!-- 
-                TO ADD YOUR PHOTOS:
-                1. Create a "photos" folder in your project directory
-                2. Add your image files to that folder
-                3. Update the photoData array in script.js with your photo paths and captions
-            -->
-            <div class="photo-gallery">
-                <h3 class="gallery-title">Life in Frames</h3>
-                <div class="gallery-slider">
-                    <button class="gallery-nav-btn prev-btn" id="prev-photo" aria-label="Previous photo">‹</button>
-                    <div class="gallery-display">
-                        <div class="photo-container">
-                            <div class="photo-thumbnail">
-                                <img id="current-photo-img" src="" alt="Photo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23C4D5B2%22 width=%22400%22 height=%22300%22/%3E%3Ctext fill=%22%236B8E6E%22 font-family=%22Arial%22 font-size=%2216%22 x=%22120%22 y=%22150%22%3EAdd your photos%3C/text%3E%3Ctext fill=%22%236B8E6E%22 font-family=%22Arial%22 font-size=%2214%22 x=%22100%22 y=%22170%22%3Ein photos folder%3C/text%3E%3C/svg%3E'">
-                            </div>
-                            <p class="photo-caption" id="current-photo-caption">Add your photo captions in script.js</p>
-                        </div>
-                        <div class="photo-indicators" id="photo-indicators">
-                            <!-- Indicators will be added by JavaScript -->
-                        </div>
-                    </div>
-                    <button class="gallery-nav-btn next-btn" id="next-photo" aria-label="Next photo">›</button>
-                </div>
-            </div>
-            
-            <!-- Photo Modal -->
-            <div class="photo-modal" id="photo-modal">
-                <div class="modal-overlay"></div>
-                <div class="modal-content">
-                    <button class="modal-close" id="modal-close">&times;</button>
-                    <div class="modal-image-container">
-                        <img id="modal-image" src="" alt="Photo">
-                    </div>
-                    <p class="modal-caption" id="modal-caption"></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="section-arrow"><a href="#projects" class="section-arrow-link">↓</a></div>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects-section">
+    <!-- About -->
+    <section id="about" class="section">
         <div class="container">
-            <h2 class="section-title">My Projects</h2>
+            <div class="about-grid">
+                <div class="reveal">
+                    <p class="eyebrow">About</p>
+                    <h2 class="section-title">I build things where you can see the impact.</h2>
+                    <p class="lead">
+                        I'm a third-year Honours Computer Science student at Western who loves problem solving,
+                        software development and system design. Outside of code you'll find me playing volleyball,
+                        making matcha, travelling, or deep in a book.
+                    </p>
+                </div>
+                <div class="facts reveal">
+                    <div class="fact"><span>School</span><strong>Western Computer Science</strong></div>
+                    <div class="fact"><span>Graduating</span><strong>April 2028</strong></div>
+                    <div class="fact"><span>Based in</span><strong>Toronto, ON</strong></div>
+                    <div class="fact"><span>Languages</span><strong>English, French, Albanian</strong></div>
+                </div>
+            </div>
+
+            <h3 class="sub-title reveal">Life in frames</h3>
+            <div class="gallery">
+                <figure class="frame reveal"><img src="Photos/image2.jpeg" alt="Me hiking in Albania" loading="lazy"><figcaption>Me hiking in Albania</figcaption></figure>
+                <figure class="frame reveal"><img src="Photos/image3.jpeg" alt="Trying snowboard for the first time (Very hard)" loading="lazy"><figcaption>Trying snowboard for the first time (Very hard)</figcaption></figure>
+                <figure class="frame reveal"><img src="Photos/image4.jpeg" alt="Walking through Frankfurt, Germany" loading="lazy"><figcaption>Walking through Frankfurt, Germany</figcaption></figure>
+                <figure class="frame reveal"><img src="Photos/image5.jpeg" alt="Dad and I connecting with the classics" loading="lazy"><figcaption>Dad and I connecting with the classics</figcaption></figure>
+                <figure class="frame reveal"><img src="Photos/image6.jpeg" alt="Match day in the city" loading="lazy"><figcaption>Match day in the city</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section section-alt">
+        <div class="container">
+            <div class="reveal">
+                <p class="eyebrow">Projects</p>
+                <h2 class="section-title">Things I've built.</h2>
+            </div>
             <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <!-- Add your project image: Update src to your image path (e.g., "Photos/leaksight.jpg") -->
-                        <img src="Photos/Leaksight.jpeg" alt="LeakSight Project" onerror="this.style.display='none'">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link">View Project</a>
-                        </div>
+                <article class="project-card reveal">
+                    <p class="project-kind">Embedded · Computer vision</p>
+                    <h3 class="project-title">DODGE-1</h3>
+                    <p class="project-description">A Raspberry Pi satellite flight computer that tracks an incoming "asteroid" (a real ping-pong ball) with stereo cameras and a CNN, then fires simulated thrusters to dodge it in a 3D physics simulation.</p>
+                    <p class="project-tech">Python · TensorFlow Lite · OpenCV · QNX · Raspberry Pi 5</p>
+                    <a href="https://github.com/AlanSanjit/DODGE-1" class="project-link" target="_blank" rel="noopener">View project</a>
+                </article>
+                <article class="project-card reveal">
+                    <p class="project-kind">Machine learning · Chrome extension</p>
+                    <h3 class="project-title">Fake Review Detector</h3>
+                    <p class="project-description">Flags likely fake Amazon reviews right on the product page, and explains why when you ask.</p>
+                    <div class="project-stats">
+                        <div><strong>84%</strong><span>test accuracy</span></div>
                     </div>
-                    <div class="project-content">
-                        <h3>LeakSight</h3>
-                        <p>Designing and implementing a machine learning workflow to analyze side-channel data, detect leakage patterns, and measure the effectiveness of simple defenses.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Pandas</span>
-                            <span class="tag">Scikit-learn</span>
-                            <span class="tag">Matplotlib</span>
-                            <span class="tag">Streamlit</span>
-                            <span class="tag">GitHub</span>
-                            <span class="tag">Docker</span>
-                        </div>
+                    <p class="project-tech">Python · Cohere · Scikit-learn · FastAPI · JavaScript</p>
+                    <a href="https://github.com/etema23/fake-review-detector" class="project-link" target="_blank" rel="noopener">View project</a>
+                </article>
+                <article class="project-card reveal">
+                    <p class="project-kind">Full stack</p>
+                    <h3 class="project-title">Journalling App</h3>
+                    <p class="project-description">A full-stack journaling app for writing and revisiting daily entries.</p>
+                    <p class="project-tech">MongoDB · Express · React · Node.js</p>
+                    <a href="https://github.com/etema23/Journal-App" class="project-link" target="_blank" rel="noopener">View project</a>
+                </article>
+                <article class="project-card reveal">
+                    <p class="project-kind">AI · Web app</p>
+                    <h3 class="project-title">Smart Closet</h3>
+                    <p class="project-description">Recommends outfits based on the weather and your personal style.</p>
+                    <p class="project-tech">Python · Node.js · JavaScript</p>
+                    <a href="https://github.com/Kierstin-lee/SheHacks-X" class="project-link" target="_blank" rel="noopener">View project</a>
+                </article>
+                <article class="project-card reveal">
+                    <p class="project-kind">Security · Machine learning</p>
+                    <h3 class="project-title">LeakSight</h3>
+                    <p class="project-description">Real-time side-channel vulnerability detection. Finds leakage patterns and measures simple defenses.</p>
+                    <div class="project-stats">
+                        <div><strong>92%+</strong><span>accuracy</span></div>
+                        <div><strong>0.999</strong><span>best AUC</span></div>
                     </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="Photos/closet2.jpeg" alt="Smart Closet Project" onerror="this.style.display='none'">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Smart Closet</h3>
-                        <p>Built an AI-powered closet and outfit recommendation app that suggests outfits based on weather conditions and user preferences, using a full-stack setup to store clothing items, score outfit options, and generate personalized recommendations.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">CSS</span>
-                            <span class="tag">Git</span>
-                            <span class="tag">Github</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="Photos/Casefile.jpeg" alt="Case File Management System" onerror="this.style.display='none'">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Case File Management System</h3>
-                        <p>Built a Python-based case file management system for an immigration firm to organize client records, automate file tracking, and monitor case progress through a structured dashboard</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">Pandas</span>
-                            <span class="tag">Google Drive API</span>
-                            <span class="tag">Excel</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <!-- Add your project image: Update src to your image path (e.g., "Photos/journaling.jpg") -->
-                        <img src="Photos/journalapp.jpeg" alt="Journalling App" onerror="this.style.display='none'">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Journalling App</h3>
-                        <p>Built a full-stack journaling web app using the MERN stack that lets users write, save, and access journal entries from any browser. The project focused on learning how the frontend, backend, and database work together to store and manage user data through a clean and responsive interface.</p>
-                        <div class="project-tags">
-                            <span class="tag">Solidity</span>
-                            <span class="tag">Web3</span>
-                            <span class="tag">Ethereum</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <!-- Add your project image: Update src to your image path (e.g., "Photos/letterbox.jpg") -->
-                        <img src="Photos/letterbox.jpeg" alt="Letterbox for Books" onerror="this.style.display='none'">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link">View Project</a>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Letterbox for Books</h3>
-                        <p>Developed a full-stack “Letterboxd for Books” web app with an API-based backend and a React frontend, allowing users to log books, rate and review their reads, and automatically fetch book details and cover art from a public book API.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">SQLite</span>
-                            <span class="tag">SQLAlchemy</span>
-                            <span class="tag">React</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Tailwind CSS</span>
-                        </div>
+                    <p class="project-tech">Python · PyTorch · Scikit-learn · Docker · Streamlit</p>
+                </article>
+                <article class="project-card reveal">
+                    <p class="project-kind">Full stack</p>
+                    <h3 class="project-title">World Cup 2026 Predictor</h3>
+                    <p class="project-description">Predicts match outcomes using Monte Carlo simulation, with accounts and saved predictions.</p>
+                    <p class="project-tech">React · Express · SQLite · JWT</p>
+                </article>
+                <article class="project-card reveal">
+                    <p class="project-kind">Client work</p>
+                    <h3 class="project-title">Case File Management System</h3>
+                    <p class="project-description">Organizes client records, tracks files and shows case progress on a dashboard for an immigration firm.</p>
+                    <p class="project-tech">Python · Pandas · Google Drive API</p>
+                </article>
+                <article class="project-card reveal">
+                    <p class="project-kind">Full stack</p>
+                    <h3 class="project-title">Letterbox for Books</h3>
+                    <p class="project-description">Log, rate and review the books you read, with covers pulled from a public API.</p>
+                    <p class="project-tech">React · Python · SQLite · Tailwind</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="reveal">
+                <p class="eyebrow">Skills</p>
+                <h2 class="section-title">What I work with.</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category reveal">
+                    <h3>Languages</h3>
+                    <div class="skill-tags">
+                        <span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>C++</span><span>C#</span><span>SQL</span><span>HTML</span><span>CSS</span>
                     </div>
                 </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="Photos/website.jpeg" alt="Personal Portfolio" onerror="this.style.display='none'">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link">View Project</a>
-                        </div>
+                <div class="skill-category reveal">
+                    <h3>Frameworks</h3>
+                    <div class="skill-tags">
+                        <span>React</span><span>Next.js</span><span>Node.js</span><span>FastAPI</span><span>Flask</span><span>Tailwind</span>
                     </div>
-                    <div class="project-content">
-                        <h3>Personal Portfolio Website</h3>
-                        <p>Built and deployed a fully responsive personal portfolio website using HTML, CSS, and JavaScript, showcasing projects, skills, and leadership experience with smooth animations and interactive components.</p>
-                        <div class="project-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">HTML</span>
-                            <span class="tag">CSS</span>
-                        </div>
+                </div>
+                <div class="skill-category reveal">
+                    <h3>Data and ML</h3>
+                    <div class="skill-tags">
+                        <span>PyTorch</span><span>TensorFlow</span><span>Pandas</span><span>PostgreSQL</span><span>MySQL</span><span>Power BI</span><span>Tableau</span>
+                    </div>
+                </div>
+                <div class="skill-category reveal">
+                    <h3>Tools</h3>
+                    <div class="skill-tags">
+                        <span>AWS</span><span>Docker</span><span>Git</span><span>Jira</span><span>Figma</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="section-arrow"><a href="#skills" class="section-arrow-link">↓</a></div>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
+    <!-- Leadership -->
+    <section id="leadership" class="section section-alt">
         <div class="container">
-            <h2 class="skills-main-title">Skills</h2>
-            <h3 class="skills-subtitle">Technical Skills</h3>
-            <div class="skills-badges-grid">
-                <div class="skill-badge skill-python">🐍 Python</div>
-                <div class="skill-badge skill-java">☕ Java</div>
-                <div class="skill-badge skill-javascript">🟡 JavaScript</div>
-                <div class="skill-badge skill-typescript">💠 TypeScript</div>
-                <div class="skill-badge skill-cpp">🔵 C++</div>
-                <div class="skill-badge skill-csharp">🟣 C#</div>
-                <div class="skill-badge skill-sql">🗄️ SQL</div>
-                <div class="skill-badge skill-html">🌐 HTML</div>
-                <div class="skill-badge skill-css">🎨 CSS</div>
-                <div class="skill-badge skill-react">⚛️ React</div>
-                <div class="skill-badge skill-nextjs">⚡ Next.js</div>
-                <div class="skill-badge skill-nodejs">🟢 Node.js</div>
-                <div class="skill-badge skill-fastapi">🚀 FastAPI</div>
-                <div class="skill-badge skill-flask">🌶️ Flask</div>
-                <div class="skill-badge skill-pytorch">🔥 PyTorch</div>
-                <div class="skill-badge skill-tensorflow">🧠 TensorFlow</div>
-                <div class="skill-badge skill-pandas">🐼 Pandas</div>
-                <div class="skill-badge skill-tailwind">🌬️ Tailwind</div>
-                <div class="skill-badge skill-postgresql">🐘 PostgreSQL</div>
-                <div class="skill-badge skill-mysql">🐬 MySQL</div>
-                <div class="skill-badge skill-aws">☁️ AWS</div>
-                <div class="skill-badge skill-docker">🐳 Docker</div>
-                <div class="skill-badge skill-git">🍃 Git</div>
-                <div class="skill-badge skill-powerbi">📊 Power BI</div>
-                <div class="skill-badge skill-tableau">📈 Tableau</div>
-                <div class="skill-badge skill-jira">🎯 Jira</div>
-                <div class="skill-badge skill-figma">🎨 Figma</div>
+            <div class="reveal">
+                <p class="eyebrow">Leadership &amp; experience</p>
+                <h2 class="section-title">Where I've shown up.</h2>
             </div>
-        </div>
-    </section>
-
-    <div class="section-arrow"><a href="#leadership" class="section-arrow-link">↓</a></div>
-
-    <!-- Leadership Opportunities Section -->
-    <section id="leadership" class="leadership-section">
-        <div class="container">
-            <h2 class="section-title">Leadership & Involvement</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="timeline-icon">👥</span>
-                    </div>
-                    <div class="timeline-content">
-                        <p class="leadership-period">2025 - Present</p>
-                        <h3>Vice President of Internals, Western AI</h3>
-                        <p>Managed the internal operations and team experience at Western AI, focusing on onboarding, documentation, and event logistics. Maintained the Notion wiki, organized team socials, tracked meetings and action items, and collected team feedback to improve communication and morale.</p>
-                    </div>
+            <div class="timeline reveal">
+                <div class="role">
+                    <div><h3>Software Developer Intern, Dilka Immigration Services</h3><p>Full-stack development, including a case file management system.</p></div>
+                    <span class="when">May to Aug 2026</span>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="timeline-icon">📚</span>
-                    </div>
-                    <div class="timeline-content">
-                        <p class="leadership-period">2025 - Present</p>
-                        <h3>Graphic Designer, Active Minds Western</h3>
-                        <p>Created visually engaging posters and digital graphics using Canva to promote club events, workshops, and mental health initiatives, helping increase student engagement and awareness.</p>
-                    </div>
+                <div class="role">
+                    <div><h3>Software Engineer, Western Cybersecurity</h3><p>Built security tools, including LeakSight.</p></div>
+                    <span class="when">2025 to 2026</span>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="timeline-icon">🔒</span>
-                    </div>
-                    <div class="timeline-content">
-                        <p class="leadership-period">2025 - Present</p>
-                        <h3>Software Developer, Western Cybersecurity</h3>
-                        <p>Building and maintaining software solutions and tools for Western Cybersecurity, supporting security-focused projects and helping develop applications that strengthen the organization's technical infrastructure.</p>
-                    </div>
+                <div class="role">
+                    <div><h3>Vice President of Internals, Western AI</h3><p>Internal operations, onboarding, documentation and event logistics.</p></div>
+                    <span class="when">2025 to 2026</span>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="timeline-icon">🌱</span>
-                    </div>
-                    <div class="timeline-content">
-                        <p class="leadership-period">2024 - 2025</p>
-                        <h3>Videographer, Women in Stem</h3>
-                        <p>Handled the video and digital content for Women in STEM, creating TikToks and recap videos of events and trips. I edited using iMovie, CapCut, and Adobe Premiere Pro, focusing on storytelling and engagement to grow the club's online presence.</p>
-                    </div>
+                <div class="role">
+                    <div><h3>Graphic Designer, Active Minds Western</h3><p>Posters and digital graphics for campaigns and events.</p></div>
+                    <span class="when">2025 to 2026</span>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="timeline-icon">💡</span>
-                    </div>
-                    <div class="timeline-content">
-                        <p class="leadership-period">2024 - 2025</p>
-                        <h3>Marketing Director, Western Developer's Society</h3>
-                        <p>Created and managed social media content using Figma, Adobe tools, and CapCut, producing graphics and short-form videos to promote events and grow student engagement.</p>
-                    </div>
+                <div class="role">
+                    <div><h3>Marketing Director, Western Developer's Society</h3><p>Social graphics and short-form video.</p></div>
+                    <span class="when">2024 to 2025</span>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <span class="timeline-icon">💼</span>
-                    </div>
-                    <div class="timeline-content">
-                        <p class="leadership-period">May 2024 - Aug 2024</p>
-                        <h3>Software Developer Intern, Dilka Immigration Services</h3>
-                        <p>Developed software solutions and contributed to technical projects at an immigration services firm, gaining hands-on experience with full-stack development and professional software practices.</p>
-                    </div>
+                <div class="role">
+                    <div><h3>Videographer, Women in STEM</h3><p>Filmed and edited video content for the club.</p></div>
+                    <span class="when">2024 to 2025</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="section-arrow"><a href="#resume" class="section-arrow-link">↓</a></div>
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume-section">
-        <div class="container">
-            <h2 class="section-title">Resume</h2>
-            <p class="resume-intro">Click below to view my resume.</p>
-            <div class="resume-container">
-                <div class="resume-card" id="resume-card">
-                    <div class="resume-icon">📄</div>
-                    <h3 class="resume-card-title">View Resume</h3>
+    <!-- Matcha game -->
+    <section id="matcha" class="section">
+        <div class="container matcha-inner">
+            <div class="matcha-controls reveal">
+                <p class="eyebrow eyebrow-green">Just for fun</p>
+                <h2 class="section-title">How do you make your matcha?</h2>
+                <div class="ticket" id="ticket" hidden>
+                    <div class="ticket-top"><strong id="ticket-who"></strong><span id="ticket-streak"></span></div>
+                    <p id="ticket-says"></p>
+                    <ul id="ticket-list"></ul>
                 </div>
-                <div class="resume-email-message" id="resume-email-message" style="display: none;">
-                    <div class="email-message-content">
-                        <div class="email-icon">✉️</div>
-                        <h3 class="email-title">Please Email Me for Resume 😊</h3>
-                        <a href="mailto:ertatema7@gmail.com" class="email-link">ertatema7@gmail.com</a>
-                        <button class="btn btn-secondary" id="close-email-message">Close</button>
+                <div class="segmented" role="group" aria-label="Temperature">
+                    <button type="button" data-temp="hot">Hot</button>
+                    <button type="button" data-temp="iced">Iced</button>
+                </div>
+                <div class="ingredients" id="ingredients"></div>
+                <div class="flavours" id="flavours" role="group" aria-label="Flavour"></div>
+                <div class="matcha-actions">
+                    <button type="button" class="btn btn-matcha" id="whisk-btn">Whisk it</button>
+                    <button type="button" class="btn btn-secondary" id="order-btn">Take an order</button>
+                    <button type="button" class="btn btn-secondary" id="matcha-reset">Start over</button>
+                </div>
+            </div>
+            <div class="cup-wrap reveal">
+                <div class="cup-stage" id="cup-stage">
+                    <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <svg class="whisk" aria-hidden="true" width="44" height="150" viewBox="0 0 44 150" fill="none" stroke-linecap="round"><rect x="15" y="2" width="14" height="66" rx="6" fill="#D9B779"/><path d="M14 68h16" stroke="#4F7A2E" stroke-width="5"/><path d="M16 72C4 100 4 130 10 146M20 72c-6 28-6 56-4 74M24 72c6 28 6 56 4 74M28 72c12 28 12 58 6 74M22 72v74" stroke="#C9A25E" stroke-width="2.5"/></svg>
+                    <div class="cup" id="cup" role="img">
+                        <div class="cubes" id="cubes"></div>
+                        <div class="layer foam" id="foam-layer"></div>
+                        <div class="layer tea" id="tea-layer"></div>
+                        <div class="layer milk" id="milk-layer"></div>
+                        <div class="layer syrup" id="syrup-layer"></div>
                     </div>
+                </div>
+                <div class="verdict" aria-live="polite">
+                    <strong id="drink-name"></strong>
+                    <p id="verdict-text"></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <div class="section-arrow"><a href="#book-of-month" class="section-arrow-link">↓</a></div>
-
-    <!-- Book of the Month Section -->
-    <section id="book-of-month" class="book-of-month-section">
-        <div class="container">
-            <h2 class="section-title">Erta's Book of the Month</h2>
-            
-            <!-- Year Selector -->
-            <div class="year-selector">
-                <h3 class="selector-label">Select Year</h3>
-                <div class="year-buttons" id="year-buttons">
-                    <!-- Years will be populated by JavaScript -->
-                </div>
-            </div>
-            
-            <!-- Month Selector -->
-            <div class="month-selector">
-                <h3 class="selector-label" id="month-selector-label">Select Month</h3>
-                <div class="month-buttons" id="month-buttons">
-                    <!-- Months will be populated by JavaScript -->
-                </div>
-            </div>
-            
-            <!-- Book Display -->
-            <div class="book-display" id="book-display">
-                <div class="book-content">
-                    <div class="book-cover-container">
-                        <div class="book-cover" id="book-cover">
-                            <div class="book-spine"></div>
-                            <div class="book-front"></div>
-                            <img id="book-cover-img" src="" alt="Book Cover" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:5px 10px 10px 5px;display:none;box-shadow:0 10px 30px rgba(107,142,110,0.3);">
-                        </div>
-                    </div>
-                    <div class="book-info">
-                        <h3 class="book-month-title" id="book-month-title">January 2025 Book of the Month</h3>
-                        <h4 class="book-title" id="book-title">Book Title</h4>
-                        <p class="book-author" id="book-author">By Author Name</p>
-                    </div>
-                </div>
+    <!-- Book of the month -->
+    <section id="book" class="section section-alt">
+        <div class="container book-inner">
+            <img class="book-cover reveal" src="Photos/Mountainisyou.png" alt="Cover of The Mountain Is You">
+            <div class="reveal">
+                <p class="eyebrow">Erta's book of the month · <span id="book-month">April 2026</span></p>
+                <h2 class="section-title">The Mountain Is You</h2>
+                <p class="lead">by Brianna Wiest</p>
+                <!-- Add a line on why you picked it: <p class="book-note">...</p> -->
             </div>
         </div>
     </section>
 
-    <!-- Matcha Making Game Section -->
-    <section id="matcha-game" class="matcha-game-section">
-        <div class="container">
-            <h2 class="section-title">How Do You Make Your Matcha? ☕</h2>
-            <p class="game-intro">Create your perfect matcha! Choose hot or cold, then add ingredients in your preferred order.</p>
-            <div class="game-container">
-                <div class="game-main">
-                    <!-- Temperature Selection -->
-                    <div class="temp-selector">
-                        <h3 class="selector-title">Choose Your Matcha Type</h3>
-                        <div class="temp-buttons">
-                            <button class="temp-btn active" data-temp="hot" id="btn-hot">
-                                <span class="temp-icon">🔥</span>
-                                <span class="temp-name">Hot</span>
-                            </button>
-                            <button class="temp-btn" data-temp="cold" id="btn-cold">
-                                <span class="temp-icon">🧊</span>
-                                <span class="temp-name">Cold</span>
-                            </button>
-                        </div>
-                    </div>
+    <!-- Resume -->
+    <section id="resume" class="section">
+        <div class="container resume-inner reveal">
+            <div>
+                <p class="eyebrow">Resume</p>
+                <h2 class="section-title">The one-page version.</h2>
+                <p class="lead">Everything above, on a single page.</p>
+            </div>
+            <!-- When the PDF is added: href="resume.pdf" target="_blank" rel="noopener", drop email-link, label "View resume" -->
+            <a href="mailto:ertatema7@gmail.com" class="btn btn-primary btn-large email-link">
+                Email me for my resume
+            </a>
+        </div>
+    </section>
 
-                    <!-- Glass Container with Animation -->
-                    <div class="glass-animation-container">
-                        <!-- Milk pouring animation (hidden by default) -->
-                        <div class="milk-pour-animation" id="milk-pour">
-                            <div class="milk-stream"></div>
-                        </div>
-                        <!-- Matcha whisking animation (hidden by default) -->
-                        <div class="whisk-animation" id="whisk-animation">
-                            <div class="whisk-icon">🍃</div>
-                        </div>
-                        
-                        <div class="glass-container">
-                            <div class="glass" id="glass">
-                                <!-- Ice cubes (for cold) -->
-                                <div class="ice-cubes" id="ice-cubes" style="display: none;">
-                                    <div class="ice-cube"></div>
-                                    <div class="ice-cube"></div>
-                                    <div class="ice-cube"></div>
-                                    <div class="ice-cube"></div>
-                                </div>
-                                <!-- Matcha layer -->
-                                <div class="matcha-layer" id="matcha-layer" style="height: 0%;"></div>
-                                <!-- Milk layer -->
-                                <div class="milk-layer" id="milk-layer" style="height: 0%;"></div>
-                                <!-- Foam layer -->
-                                <div class="foam-layer" id="foam-layer" style="height: 0%;"></div>
-                                <!-- Steam (for hot) -->
-                                <div class="steam" id="steam" style="display: none;">
-                                    <div class="steam-particle"></div>
-                                    <div class="steam-particle"></div>
-                                    <div class="steam-particle"></div>
-                                </div>
-                            </div>
-                            <div class="glass-base"></div>
-                        </div>
-                    </div>
-
-                    <!-- Ingredient Selection -->
-                    <div class="ingredients-panel">
-                        <h3 class="ingredients-title">Add Ingredients</h3>
-                        <div class="ingredients-list">
-                            <button class="ingredient-btn" id="btn-ice" data-ingredient="ice" disabled>
-                                <span class="ingredient-icon">🧊</span>
-                                <span class="ingredient-name">Ice</span>
-                                <span class="ingredient-count" id="count-ice">0</span>
-                                <span class="ingredient-status">(Cold only)</span>
-                            </button>
-                            <button class="ingredient-btn" id="btn-matcha" data-ingredient="matcha">
-                                <span class="ingredient-icon">🍃</span>
-                                <span class="ingredient-name">Matcha</span>
-                                <span class="ingredient-count" id="count-matcha">0</span>
-                            </button>
-                            <button class="ingredient-btn" id="btn-milk" data-ingredient="milk">
-                                <span class="ingredient-icon">🥛</span>
-                                <span class="ingredient-name">Milk</span>
-                                <span class="ingredient-count" id="count-milk">0</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Fill Level Indicator -->
-                    <div class="fill-indicator">
-                        <div class="fill-bar-container">
-                            <div class="fill-bar" id="fill-bar">
-                                <div class="fill-progress" id="fill-progress"></div>
-                            </div>
-                            <span class="fill-percentage" id="fill-percentage">0%</span>
-                        </div>
-                    </div>
-
-                    <!-- Step Indicator -->
-                    <div class="steps-display" id="steps-display">
-                        <p class="steps-text" id="steps-text">Click ingredients to add them! Keep adding until your glass is full.</p>
-                        <div class="ingredient-counts" id="ingredient-counts"></div>
-                    </div>
-
-                    <!-- Reset Button -->
-                    <div class="game-controls">
-                        <button id="reset-matcha" class="btn btn-secondary">Start Over</button>
-                    </div>
-
-                    <!-- Result Message -->
-                    <div class="result-message" id="result-message" style="display: none;">
-                        <h3 class="result-title"></h3>
-                        <p class="result-text"></p>
-                    </div>
-                </div>
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+        <div class="container contact-inner reveal">
+            <p class="eyebrow">Contact</p>
+            <h2 class="section-title">Let's connect.</h2>
+            <p class="lead">Open to internships and new grad roles. I reply within a day.</p>
+            <div class="contact-buttons">
+                <a href="mailto:ertatema7@gmail.com" class="btn btn-primary email-link">Email me</a>
+                <a href="https://www.linkedin.com/in/erta-tema-b980332ab" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/etema23" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer id="footer" class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Let's Connect</h3>
-                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact</h3>
-                    <div class="contact-links">
-                        <a href="mailto:ertatema7@gmail.com">Email</a>
-                        <a href="www.linkedin.com/in/erta-tema-b980332ab" target="_blank">LinkedIn</a>
-                        <a href="https://github.com/etema23" target="_blank">GitHub</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; <span id="current-year"></span> Portfolio. Built with passion and matcha ☕</p>
-            </div>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>&copy; <span id="year"></span> Erta Tema. Built with passion and matcha.</span>
+            <a href="#home">Back to the chat</a>
         </div>
     </footer>
 
